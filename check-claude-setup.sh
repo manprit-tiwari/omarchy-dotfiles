@@ -19,7 +19,7 @@ t "dotfiles up to date with origin" test "$(git -C ~/dotfiles rev-list --count H
 python3 - "$HOME/.claude/settings.json" <<'PY' || fails=$((fails + 1))
 import json, sys
 s = json.load(open(sys.argv[1])); e = s.get("env", {})
-want = {"autoCompactEnabled": True, "autoCompactWindow": 250000, "autoMemoryDirectory": "~/second-brain",
+want = {"autoCompactEnabled": True, "autoCompactWindow": 160000, "autoMemoryDirectory": "~/second-brain",
         "effortLevel": "medium", "permissions.defaultMode": "auto",
         "env.BASH_MAX_OUTPUT_LENGTH": "15000", "env.ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5"}
 bad = 0
