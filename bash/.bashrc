@@ -1,5 +1,7 @@
 # Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
 [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+# mise shims before /usr/bin so non-interactive shells (scripts, agents) get the mise-pinned node (22.21.1), not system node
+case ":$PATH:" in *":$HOME/.local/share/mise/shims:"*) PATH="$HOME/.local/share/mise/shims:${PATH//":$HOME/.local/share/mise/shims"/}" ;; *) PATH="$HOME/.local/share/mise/shims:$PATH" ;; esac; export PATH
 
 # If not running interactively, don't do anything else (leave this above the rc source)
 [[ $- != *i* ]] && return

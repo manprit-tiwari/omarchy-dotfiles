@@ -28,11 +28,7 @@ Context hygiene: never paste raw logs, whole pages or whole files into context. 
 
 Milestone checkpoints: at the end of each major step (plan approved, design locked, a slice built, verified, released), write the state to the task's plan file (build log: date, repo, commit/tag, status, what is next) and to memory, before moving on. The plan file, not the conversation, is the source of truth, so a compaction or `/clear` loses nothing that matters.
 
-Add-ons on demand (owner ruling 2026-11-20): every session starts lean. Always on: plugins `superpowers`, `ponytail`, `typescript-lsp`, and the desktop skills in `~/.claude/skills`. Everything else is off until a task needs it; switch it on yourself with `ondemand on <name>` (no need to ask), do the task, then `ondemand off <name>` and say so in the reply. `ondemand list` shows the state. Never enable one just in case.
-- `aws` (bundle): any AWS task. Skills load into the running session at once; load `aws-guidance` first. Its `aws-mcp` server only connects in a session started while it is on, so use the AWS CLI meanwhile.
-- `playwright` (bundle, MCP server): browser walks, screenshots, UI selector discovery. Connects only at session start: switch it on, then ask the human to restart Claude Code (or plan ahead and switch it on before a session that needs it).
-- Plugins `vercel` (deploy/config), `context7` (library docs lookup), `chrome-devtools-mcp` (performance/Lighthouse/heap work Playwright can't do), `mongodb` (index/schema/query-optimiser work beyond `mongosh`), `frontend-design`, `code-simplifier`, `claude-md-management`, `claude-code-setup`: after `ondemand on <name>`, ask the human to type `/reload-plugins`.
-- Other sessions share the switches; if one leaves something on, the next `off` clears it. A new bundle is a folder `~/.claude/ondemand/<name>/` with `skills/` and/or `mcp.json`.
+Add-ons on demand (owner ruling 2026-11-20): every session starts lean. Always on: plugins `superpowers`, `ponytail`, `typescript-lsp`, and the desktop skills in `~/.claude/skills`. Everything else is off until a task needs it; switch it on yourself with `ondemand on <name>` (no need to ask), do the task, then `ondemand off <name>` and say so in the reply. `ondemand list` shows the state. Never enable one just in case. Which add-on fits which task, and how each one loads (hot, `/reload-plugins`, or restart): `~/second-brain/me/feedback_addons_on_demand.md`, read it before switching one on.
 
 Plugin skills vs these rules (these rules win):
 - superpowers `finishing-a-development-branch`: never its plain `git merge`. Integrate per the Git rules above: rebase onto the target, then `git merge --ff-only` (or squash), and push with `--force-with-lease` only for your own WIP branch.
@@ -46,6 +42,4 @@ Drop: raw tool output, logs, file contents, screenshots, exploration that led no
 
 # Second brain
 
-Shared memory for every project and machine lives in `~/second-brain` (auto-memory directory). Its rules:
-
-@~/second-brain/AGENTS.md
+Shared memory for every project and machine lives in `~/second-brain` (auto-memory directory). Read `~/second-brain/AGENTS.md` before writing to it (hub layout, one line per note in the hub `INDEX.md`, never a status note in `MEMORY.md`, log files, archive). The essentials for reading: check the hub for the current project and `grep -ri` the vault before substantial work; notes are hints, so check any claim about code against the repo first.
